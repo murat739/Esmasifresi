@@ -91,6 +91,7 @@ st.markdown(
         border: 2px solid #d97706;
         margin: 14px 0 22px 0;
         box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+        scroll-margin-top: 16px;
     }
 
     .esma-top {
@@ -312,6 +313,7 @@ t = {
     "legal_item_3": "<strong>3. Telif ve Kopyalama Yasağı:</strong> 5846 Sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunur.",
     "legal_item_4": "<strong>4. Sorumluluk Reddi:</strong> Resmî fetva yerine geçmez; Diyanet kaynaklarına başvurunuz.",
 }
+
 # --- 99 ESMA-İ HÜSNA VERİ TABANI ---
 _OZEL_KAYITLAR = {
     1: {
@@ -1493,6 +1495,7 @@ for esma_id in range(1, 100):
     esma_veritabani.append(kayit)
 
 esma_veritabani = sorted(esma_veritabani, key=lambda x: x["id"])
+
 # --- 99 ESMA İÇİN HER BİRİNE FARKLI RENK ÜRETİCİ ---
 def renk_uret(index_0_tabanli: int) -> tuple[str, str]:
     hue = (index_0_tabanli * 0.61803398875) % 1.0
@@ -1507,6 +1510,9 @@ if "secili_esma_id" not in st.session_state:
 
 if "ana_sayfaya_don" not in st.session_state:
     st.session_state.ana_sayfaya_don = False
+
+if "scroll_to_detay" not in st.session_state:
+    st.session_state.scroll_to_detay = False
 
 # --- 99 ESMA RENKLİ BUTON IZGARASI ---
 st.markdown("### 🎨 99 Esma-i Hüsna Butonları")
@@ -1544,6 +1550,8 @@ for i in range(0, len(esma_veritabani), cols_per_row):
             etiket = f"{item['id']}. {item['isim']}\n{item['arapca']}"
             if st.button(etiket, key=f"esma_btn_{item['id']}", use_container_width=True):
                 st.session_state.secili_esma_id = item["id"]
+                st.session_state.scroll_to_detay = True
+                st.rerun()
 
 # --- SEÇİLİ ESMANIN DETAY KARTI ---
 secili = next(
@@ -1558,7 +1566,7 @@ st.markdown(
             <h2 class="esma-title">#{secili['id']} - {secili['isim']}</h2>
             <div class="esma-arabic">{secili['arapca']}</div>
         </div>
-        <div class="scroll-box">
+        <div id="esma-anlam-kutusu" class="scroll-box">
             <p><b>{t['meaning']}</b> {secili['anlamı']}<br><i>{t['source']}</i> {secili['anlam_kaynagi']}</p>
             <p><b>{t['verse']}</b> "{secili['ayet']}" ({secili['ayet_sure']})<br><i>{t['source']}</i> {secili['ayet_kaynagi']}</p>
             <p><b>{t['hadith']}</b> {secili['hadis']}<br><i>{t['source']}</i> {secili['hadis_kaynagi']}</p>
@@ -1568,6 +1576,24 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+# --- ESMA SEÇİMİNDE ANLAM KISMINA ANINDA KAYDIRMA ---
+if st.session_state.scroll_to_detay:
+    st.session_state.scroll_to_detay = False
+    components.html(
+        """
+        <script>
+        (function() {
+            const doc = window.parent ? window.parent.document : document;
+            const hedef = doc.getElementById("esma-detay-alani") || doc.getElementById("esma-anlam-kutusu");
+            if (hedef) {
+                hedef.scrollIntoView({ behavior: "auto", block: "start" });
+            }
+        })();
+        </script>
+        """,
+        height=0,
+    )
 
 # --- ESMA AÇIKLAMA ALANI ANA SAYFA BUTONU ---
 col_sol, col_sag = st.columns([5, 2])
@@ -1582,12 +1608,15 @@ if st.session_state.ana_sayfaya_don:
     components.html(
         """
         <script>
-        const ust = window.parent.document.getElementById("ust-ana-sayfa");
-        if (ust) {
-            ust.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-            window.parent.scrollTo({ top: 0, behavior: "smooth" });
-        }
+        (function() {
+            const doc = window.parent ? window.parent.document : document;
+            const ust = doc.getElementById("ust-ana-sayfa");
+            if (ust) {
+                ust.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else if (window.parent) {
+                window.parent.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        })();
         </script>
         """,
         height=0,
