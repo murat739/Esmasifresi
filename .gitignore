@@ -1,0 +1,110 @@
+# ==========================================
+# Python & Sanal Ortamlar
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.Python
+
+# Test, kod kalitesi ve kapsam çıktıları
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Dağıtım ve paketleme artıkları
+*.egg-info/
+.installed.cfg
+*.egg
+*.whl
+*.manifest
+
+# ==========================================
+# Gizli Anahtarlar, Sertifikalar ve Yerel Ayarlar
+# ==========================================
+.streamlit/secrets.toml
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# ==========================================
+# Veritabanları ve Yerel Veri Önbellekleri
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.mdb
+*.accdb
+
+# ==========================================
+# Yerel Başlatıcılar, Loglar ve Geçici Dosyalar
+# ==========================================
+*.bat
+*.ps1
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Derleme ve Paketleme Çıktıları (PyInstaller / Flet)
+# ==========================================
+build/
+dist/
+*.spec
+*.exe
+*.apk
+*.aab
+*.ipa
+*.zip
+*.rar
+*.7z
+
+# ==========================================
+# Ofis ve Belge Kilit / Geçici Dosyaları
+# ==========================================
+~$*
+*.~lock.*
+
+# ==========================================
+# Jupyter / Veri Bilimi Not Defterleri
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# IDE ve İşletim Sistemi Dosyaları
+# ==========================================
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
